@@ -46,7 +46,9 @@ def test_invalid_limit(limit):
 def test_flows_and_balance():
     tools = PortfolioTools(1)
     flows = tools.get_cash_flows("2026-01-01", "2026-12-31")
-    assert tools.get_balance()["total_cents"] == flows["deposit"] - flows["withdrawal"] - flows["buy"]
+    assert tools.get_balance()["total_cents"] == (
+        flows["deposit"] - flows["withdrawal"] - flows["buy"]
+    )
     assert tools.get_cash_flows("2025-01-01", "2025-12-31") == dict.fromkeys(flows, 0)
 
 
@@ -73,4 +75,6 @@ def test_value():
 
 
 def test_largest_transaction():
-    assert PortfolioTools(1).get_largest_transaction()["amount_cents"] == 2_000_000
+    transaction = PortfolioTools(1).get_largest_transaction()
+    assert transaction is not None
+    assert transaction["amount_cents"] == 2_000_000
