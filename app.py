@@ -1,7 +1,7 @@
 import streamlit as st
 
-from financial_assistant.llm import ask
-from financial_assistant.tools import PortfolioTools
+from src.financial_assistant.llm import ask
+from src.financial_assistant.tools import PortfolioTools
 
 st.set_page_config(page_title="Financial Assistant", page_icon="💬")
 st.title("Financial Assistant")

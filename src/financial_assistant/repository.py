@@ -6,9 +6,7 @@ class PortfolioRepository:
     def __init__(self, connection: sqlite3.Connection, client_id: int):
         self.connection = connection
         self.client_id = client_id
-        if not connection.execute(
-            "SELECT 1 FROM clients WHERE client_id = ?", (client_id,)
-        ).fetchone():
+        if not connection.execute("SELECT 1 FROM clients WHERE client_id = ?", (client_id,)).fetchone():
             raise ValueError("Client inconnu")
 
     def get_balance(self) -> list[dict[str, Any]]:

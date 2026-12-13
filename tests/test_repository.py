@@ -2,9 +2,9 @@ import sqlite3
 
 import pytest
 
-from financial_assistant.database import connect_database
-from financial_assistant.repository import PortfolioRepository
-from financial_assistant.tools import PortfolioTools
+from src.financial_assistant.database import connect_database
+from src.financial_assistant.repository import PortfolioRepository
+from src.financial_assistant.tools import PortfolioTools
 
 
 def test_seed_counts():

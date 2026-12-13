@@ -2,7 +2,7 @@ import sqlite3
 from collections.abc import Iterator
 from contextlib import contextmanager
 
-from financial_assistant.database import connect_database
+from database import connect_database
 
 
 @contextmanager

@@ -2,7 +2,7 @@ import sqlite3
 
 import pytest
 
-from financial_assistant.sandbox import client_database
+from src.financial_assistant.sandbox import client_database
 
 
 def test_client_database():
