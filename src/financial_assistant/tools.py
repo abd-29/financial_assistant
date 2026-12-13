@@ -1,8 +1,8 @@
 from datetime import date
 from typing import Any
 
-from database import connect_database
-from repository import PortfolioRepository
+from .database import connect_database
+from .repository import PortfolioRepository
 
 
 class PortfolioTools:

@@ -5,7 +5,6 @@ from src.financial_assistant.tools import PortfolioTools
 
 st.set_page_config(page_title="Financial Assistant", page_icon="💬")
 st.title("Financial Assistant")
-st.caption("Données fictives · SQLite · Ollama")
 client_id = int(st.sidebar.selectbox("Client de démonstration", range(1, 101)))
 model = st.sidebar.text_input("Modèle Ollama", "qwen3:4b")
 st.sidebar.caption("Sélection de test, pas une authentification.")
@@ -15,7 +14,7 @@ if st.session_state.get("client_id") != client_id:
 
 tools = PortfolioTools(client_id)
 st.metric("Solde espèces", f"{tools.get_balance()['total_cents'] / 100:,.2f} €")
-with st.expander("Vérifier les données sans LLM"):
+with st.expander("Vérifier les données"):
     st.dataframe(tools.get_transactions(), hide_index=True)
     st.dataframe(tools.get_positions(), hide_index=True)
 
