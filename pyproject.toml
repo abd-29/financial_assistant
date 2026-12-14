@@ -2,7 +2,11 @@
 name = "financial-assistant"
 version = "0.1.0"
 requires-python = ">=3.11,<3.14"
-dependencies = ["ollama>=0.4,<1", "streamlit>=1.40,<2"]
+dependencies = [
+    "notebook>=7.6.6",
+    "ollama>=0.4,<1",
+    "streamlit>=1.40,<2",
+]
 
 [dependency-groups]
 dev = ["pytest>=8,<10", "ruff>=0.9,<1", "ipykernel>=6,<8", "mypy>=1.14,<2"]
@@ -13,6 +17,7 @@ build-backend = "hatchling.build"
 
 [tool.ruff]
 line-length = 100
+extend-exclude = ["*.ipynb"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]

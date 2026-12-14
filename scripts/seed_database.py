@@ -39,9 +39,7 @@ def seed_database(path: Path, seed: int = 42) -> None:
         connection.close()
 
 
-def seed_portfolio(
-    connection: sqlite3.Connection, portfolio_id: int, rng: random.Random
-) -> None:
+def seed_portfolio(connection: sqlite3.Connection, portfolio_id: int, rng: random.Random) -> None:
     start = date(2026, 1, 1)
     cash = 2_000_000
     positions: dict[int, int] = {}
