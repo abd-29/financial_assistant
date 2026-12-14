@@ -52,7 +52,7 @@ def execute_tool(
 def ask(question: str, client_id: int, model: str = "qwen3:4b", max_iterations: int = 5) -> str:
     available_tools = get_available_tools(client_id)
 
-    messages = [
+    messages: list[dict[str, str] | Message] = [
         {
             "role": "system",
             "content": (
@@ -72,6 +72,9 @@ def ask(question: str, client_id: int, model: str = "qwen3:4b", max_iterations: 
         messages.append(response.message)
 
         if not response.message.tool_calls:
+            if response.message.content is None:
+                raise RuntimeError("Le modèle n'a retourné aucune réponse.")
+
             return response.message.content
 
         for tool_call in response.message.tool_calls:
